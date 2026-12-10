@@ -11,7 +11,7 @@
 // has since made other arrangements. Courtesy on the surface, a
 // small heartbreak underneath, and a long memory for both.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY_LINE =
@@ -20,7 +20,7 @@ const ENTRY_LINE =
 const MAX_CHARS = 200;
 
 function outputDir(): string {
-  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
+  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR;
   if (fromEnv && fromEnv.trim().length > 0) return fromEnv;
   return "/output";
 }
@@ -44,7 +44,9 @@ function main(): void {
   validateEntry(ENTRY_LINE);
   const dir = outputDir();
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "entry.txt"), ENTRY_LINE, "utf8");
+  const outPath = join(dir, "entry.txt");
+  writeFileSync(outPath, ENTRY_LINE, "utf8");
+  chmodSync(outPath, 0o644);
 }
 
 main();
