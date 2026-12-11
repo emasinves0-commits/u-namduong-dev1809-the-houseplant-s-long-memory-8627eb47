@@ -4,18 +4,19 @@
 // water it. The line below was picked by generating a wide field of
 // candidates, pre-filtering them against the published judge criteria,
 // and duelling the survivors against winner-pattern controls. The
-// winning angle pairs a backhanded compliment with a withheld gift:
-// the owner comes home tanned from a week spent finding water, and
-// the plant — which had been saving its first new leaf for the day
-// the watering can was remembered — quietly reports that the leaf
-// has since made other arrangements. Courtesy on the surface, a
-// small heartbreak underneath, and a long memory for both.
+// winning angle pairs a withheld gift with a dated betrayal: the
+// plant kept its first new leaf folded for the day the watering can
+// was remembered, then quietly opened it last Tuesday — for the
+// cactus. The saved leaf stays the emotional core, but the gift is
+// no longer hypothetical: it was given away, on a named day, to the
+// rival on the sill. Courtesy on the surface, a small heartbreak
+// underneath, and a long memory for both.
 
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY_LINE =
-  "Lovely tan. I was saving my first new leaf for the day you remembered the water. It has since made other arrangements.";
+  "I kept my first new leaf folded for the day you remembered the water; it opened last Tuesday, for the cactus.";
 
 const MAX_CHARS = 200;
 
